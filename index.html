@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trade Taster Sessions — Find Your Trade | Irish Trade Academy</title>
+<meta name="description" content="90-minute hands-on evening sessions led by working tradespeople. Electrician, Plumber, Carpenter tasters. Find your trade before you commit.">
+<!-- OG / Twitter -->
+<meta property="og:title" content="Trade Taster Sessions — Find Your Trade">
+<meta property="og:description" content="Ireland needs 13,000+ new tradespeople. One evening could change your direction. Try the tools before you decide.">
+<meta property="og:type" content="website">
+<!-- og:image: replace with 1200x630 image URL -->
+<!-- <meta property="og:image" content="https://yourdomain.ie/og-image.jpg"> -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trade Taster Sessions — Find Your Trade">
+<meta name="twitter:description" content="90-minute hands-on tasters. Real tools. Working tradespeople. No experience needed.">
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   THEME TOKENS — DARK (default)
+   ============================================================ */
+:root {
+  --bg: #020a18;
+  --bg-grad: linear-gradient(170deg, #020a18, #041028 40%, #06142e 70%, #020a18);
+  --surface: rgba(8,24,56,0.85);
+  --surface-solid: #071428;
+  --border: rgba(0,170,255,0.12);
+  --border-strong: rgba(0,170,255,0.25);
+  --text: #d0e0f0;
+  --text-bright: #e8f0ff;
+  --text-dim: #6888aa;
+  --neon: #00aaff;
+  --cyan: #00e5ff;
+  --green: #00ff88;
+  --amber: #ffaa00;
+  --red-soft: #ff6b6b;
+  --header-bg: rgba(2,10,24,0.80);
+  --bench-top: #1a1008;
+  --bench-grain: rgba(255,200,120,0.04);
+  --trade-e: #00aaff;
+  --trade-p: #00e5ff;
+  --trade-c: #ffaa00;
+  --shadow-glow: 0 0 40px rgba(0,170,255,0.10);
+}
+
+html.light {
+  --bg: #f0f4f8;
+  --bg-grad: linear-gradient(170deg, #e8eef6, #dce6f0 40%, #d4e0ee 70%, #e8eef6);
+  --surface: rgba(255,255,255,0.90);
+  --surface-solid: #ffffff;
+  --border: rgba(0,100,180,0.15);
+  --border-strong: rgba(0,100,180,0.30);
+  --text: #1a2a3a;
+  --text-bright: #0d1a28;
+  --text-dim: #5a7a9a;
+  --neon: #0077cc;
+  --cyan: #0099bb;
+  --green: #007744;
+  --amber: #bb7700;
+  --red-soft: #cc3333;
+  --header-bg: rgba(240,244,248,0.90);
+  --bench-top: #3a2a1a;
+  --bench-grain: rgba(100,60,20,0.06);
+  --trade-e: #0077cc;
+  --trade-p: #0099bb;
+  --trade-c: #bb7700;
+  --shadow-glow: 0 4px 24px rgba(0,100,180,0.10);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   BACKGROUND ATMOSPHERE
+   ============================================================ */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,170,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,170,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+html.light .bg-grid {
+  background-image:
+    linear-gradient(rgba(0,100,180,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,100,180,0.04) 1px, transparent 1px);
+}
+
+.orb {
+  position: fixed; z-index: 0; pointer-events: none;
+  border-radius: 50%; filter: blur(80px); opacity: 0.18;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, #00aaff, transparent 70%);
+  top: -200px; right: -200px;
+  animation: orbit1 25s ease-in-out infinite alternate;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, #ffaa00, transparent 70%);
+  bottom: -150px; left: -150px;
+  animation: orbit2 30s ease-in-out infinite alternate;
+}
+@keyframes orbit1 { from { transform: translate(0,0); } to { transform: translate(-120px, 80px); } }
+@keyframes orbit2 { from { transform: translate(0,0); } to { transform: translate(80px, -60px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+}
+
+/* ============================================================
+   LAYOUT SHELL
+   ============================================================ */
+.content-wrap {
+  position: relative; z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--header-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 880px; margin: 0 auto; padding: 0 24px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  font-weight: 800; font-size: 1rem;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--neon); }
+
+.header-right { display: flex; align-items: center; gap: 16px; }
+
+.theme-toggle {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-dim); cursor: pointer;
+  width: 36px; height: 36px; border-radius: 8px;
+  font-size: 1rem; display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.2s, color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--neon); color: var(--neon); }
+
+.header-cta {
+  background: var(--neon); color: #020a18;
+  border: none; border-radius: 8px;
+  padding: 8px 18px; font-weight: 700; font-size: 0.85rem;
+  cursor: pointer; text-decoration: none;
+  transition: opacity 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.header-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+html.light .header-cta { color: #ffffff; }
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero {
+  padding: 96px 0 80px;
+  text-align: left;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 24px;
+  border: 1px solid var(--border-strong);
+  padding: 6px 14px; border-radius: 100px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--neon);
+}
+
+.hero-sub {
+  font-size: 1.15rem;
+  color: var(--text);
+  max-width: 580px;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--neon); color: #020a18;
+  border: none; border-radius: 10px;
+  padding: 16px 32px; font-weight: 800; font-size: 1rem;
+  cursor: pointer; text-decoration: none; display: inline-block;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: -0.01em;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+html.light .btn-primary { color: #ffffff; }
+
+.hero-meta {
+  font-size: 0.85rem; color: var(--text-dim);
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-meta span { color: var(--amber); }
+
+/* ============================================================
+   STAT STRIP
+   ============================================================ */
+.stat-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  margin: 0 0 80px;
+}
+.stat-cell {
+  background: var(--surface);
+  padding: 24px 20px;
+  text-align: center;
+}
+.stat-num {
+  display: block; font-size: 1.6rem; font-weight: 900;
+  letter-spacing: -0.04em; color: var(--text-bright);
+  line-height: 1.1; margin-bottom: 6px;
+}
+.stat-num.electric { color: var(--trade-e); }
+.stat-num.plumb { color: var(--trade-p); }
+.stat-num.carp { color: var(--trade-c); }
+.stat-num.price { color: var(--green); }
+.stat-label {
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-dim);
+  line-height: 1.3;
+}
+
+@media (max-width: 600px) {
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 16px; display: block;
+}
+.section-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800; letter-spacing: -0.03em;
+  color: var(--text-bright); margin-bottom: 16px;
+  line-height: 1.15;
+}
+.section-sub {
+  font-size: 1rem; color: var(--text-dim);
+  max-width: 540px; margin-bottom: 48px; line-height: 1.7;
+}
+
+/* ============================================================
+   THREE REASONS
+   ============================================================ */
+.reasons { margin-bottom: 96px; }
+
+.reasons-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+}
+
+.reason-card {
+  background: var(--surface);
+  padding: 32px 28px;
+}
+.reason-icon {
+  font-size: 1.6rem; margin-bottom: 16px; display: block;
+}
+.reason-card h3 {
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--text-bright); margin-bottom: 10px;
+  line-height: 1.3;
+}
+.reason-card p {
+  font-size: 0.88rem; color: var(--text-dim); line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .reasons-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   TRADE TASTER CARDS
+   ============================================================ */
+.tasters { margin-bottom: 96px; }
+
+.trade-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.trade-card:hover { border-color: var(--border-strong); }
+
+.trade-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.trade-card.electric::before { background: linear-gradient(90deg, var(--trade-e), transparent); }
+.trade-card.plumb::before { background: linear-gradient(90deg, var(--trade-p), transparent); }
+.trade-card.carp::before { background: linear-gradient(90deg, var(--trade-c), transparent); }
+
+.trade-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 24px;
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+.trade-icon-name { display: flex; align-items: center; gap: 16px; }
+.trade-emoji {
+  width: 56px; height: 56px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; flex-shrink: 0;
+}
+.trade-card.electric .trade-emoji { background: rgba(0,170,255,0.12); }
+.trade-card.plumb .trade-emoji { background: rgba(0,229,255,0.12); }
+.trade-card.carp .trade-emoji { background: rgba(255,170,0,0.12); }
+
+.trade-name {
+  font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--text-bright); margin-bottom: 4px;
+}
+.trade-led { font-size: 0.8rem; color: var(--text-dim); }
+
+.trade-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 700;
+  padding: 6px 14px; border-radius: 100px;
+  white-space: nowrap; flex-shrink: 0;
+}
+.trade-card.electric .trade-badge {
+  background: rgba(0,170,255,0.12); color: var(--trade-e);
+  border: 1px solid rgba(0,170,255,0.25);
+}
+.trade-card.plumb .trade-badge {
+  background: rgba(0,229,255,0.12); color: var(--trade-p);
+  border: 1px solid rgba(0,229,255,0.25);
+}
+.trade-card.carp .trade-badge {
+  background: rgba(255,170,0,0.12); color: var(--trade-c);
+  border: 1px solid rgba(255,170,0,0.25);
+}
+
+.trade-description { font-size: 0.95rem; color: var(--text); line-height: 1.72; margin-bottom: 28px; }
+
+.trade-details {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 16px; margin-bottom: 28px;
+}
+.trade-detail-block {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px 18px;
+}
+html.light .trade-detail-block { background: rgba(0,0,0,0.03); }
+
+.trade-detail-block h4 {
+  font-size: 0.7rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-dim); margin-bottom: 8px;
+}
+.trade-detail-block ul { list-style: none; }
+.trade-detail-block ul li {
+  font-size: 0.85rem; color: var(--text);
+  padding: 3px 0;
+  padding-left: 14px; position: relative;
+}
+.trade-detail-block ul li::before {
+  content: '→'; position: absolute; left: 0;
+  color: var(--text-dim); font-size: 0.75rem;
+}
+
+.trade-demand {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  padding-top: 20px; border-top: 1px solid var(--border);
+}
+.demand-stat { display: flex; flex-direction: column; }
+.demand-number {
+  font-size: 1.4rem; font-weight: 900; letter-spacing: -0.03em;
+  color: var(--text-bright); line-height: 1;
+}
+.demand-label { font-size: 0.72rem; color: var(--text-dim); margin-top: 4px; }
+
+.btn-book {
+  padding: 12px 24px; border: none; border-radius: 10px;
+  font-weight: 700; font-size: 0.9rem; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-book:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.trade-card.electric .btn-book { background: var(--trade-e); color: #020a18; }
+.trade-card.plumb .btn-book { background: var(--trade-p); color: #020a18; }
+.trade-card.carp .btn-book { background: var(--trade-c); color: #020a18; }
+html.light .trade-card.electric .btn-book { color: #ffffff; }
+html.light .trade-card.plumb .btn-book { color: #ffffff; }
+
+@media (max-width: 600px) {
+  .trade-card { padding: 28px 22px; }
+  .trade-details { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   SOCIAL PROOF
+   ============================================================ */
+.social-proof { margin-bottom: 96px; }
+
+.quotes-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 16px; margin-bottom: 0;
+}
+
+.quote-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px;
+}
+.quote-mark {
+  font-size: 2rem; font-weight: 900; color: var(--neon);
+  line-height: 1; margin-bottom: 12px; display: block; opacity: 0.5;
+}
+.quote-text {
+  font-size: 0.92rem; color: var(--text);
+  line-height: 1.7; margin-bottom: 16px;
+  font-style: italic;
+}
+.quote-source {
+  font-size: 0.75rem; font-weight: 600;
+  color: var(--text-dim); text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .quotes-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq { margin-bottom: 96px; }
+
+.faq-list { display: flex; flex-direction: column; gap: 8px; }
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%; text-align: left;
+  background: var(--surface);
+  border: none; cursor: pointer;
+  padding: 20px 24px;
+  font-size: 0.95rem; font-weight: 600;
+  color: var(--text-bright);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  transition: background 0.2s;
+}
+.faq-question:hover { background: rgba(0,170,255,0.06); }
+
+.faq-chevron {
+  width: 20px; height: 20px; flex-shrink: 0;
+  border: 1px solid var(--border-strong); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; color: var(--neon);
+  transition: transform 0.25s;
+}
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(255,255,255,0.02);
+}
+html.light .faq-answer { background: rgba(0,0,0,0.02); }
+.faq-item.open .faq-answer { max-height: 300px; }
+
+.faq-answer-inner {
+  padding: 0 24px 20px;
+  font-size: 0.9rem; color: var(--text-dim); line-height: 1.7;
+}
+
+/* ============================================================
+   BENCH DIVIDER
+   ============================================================ */
+.bench-divider {
+  height: 48px;
+  background: var(--bench-top);
+  background-image:
+    repeating-linear-gradient(90deg,
+      var(--bench-grain) 0px, var(--bench-grain) 1px,
+      transparent 1px, transparent 40px),
+    repeating-linear-gradient(180deg,
+      rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px,
+      transparent 1px, transparent 8px);
+  border-top: 1px solid rgba(255,200,120,0.12);
+  border-bottom: 1px solid rgba(255,200,120,0.08);
+  margin: 0 -24px;
+  position: relative;
+}
+.bench-label {
+  position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,200,120,0.45);
+  background: var(--bench-top);
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   QUALIFIER
+   ============================================================ */
+.qualifier { padding: 80px 0 80px; }
+
+.qualifier-intro {
+  text-align: center; margin-bottom: 48px;
+}
+
+.qualifier-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-glow);
+}
+
+/* Progress bar */
+.q-progress-bar {
+  height: 4px;
+  background: var(--border);
+}
+.q-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon), var(--cyan));
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+
+/* Question pane */
+.q-pane { padding: 44px 48px; }
+@media (max-width: 600px) { .q-pane { padding: 32px 24px; } }
+
+.q-counter {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 20px; display: block;
+}
+
+.q-text {
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--text-bright); line-height: 1.35;
+  margin-bottom: 32px; letter-spacing: -0.02em;
+}
+
+.q-options { display: flex; flex-direction: column; gap: 10px; }
+
+.q-option {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-align: left;
+}
+html.light .q-option { background: rgba(0,0,0,0.03); }
+.q-option:hover { border-color: var(--neon); background: rgba(0,170,255,0.05); }
+.q-option.selected {
+  border-color: var(--neon);
+  background: rgba(0,170,255,0.10);
+}
+
+.q-option-key {
+  width: 28px; height: 28px; flex-shrink: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700;
+  color: var(--text-dim);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.q-option.selected .q-option-key {
+  background: var(--neon); color: #020a18;
+  border-color: var(--neon);
+}
+html.light .q-option.selected .q-option-key { color: #ffffff; }
+
+.q-option-text { font-size: 0.93rem; color: var(--text); line-height: 1.45; }
+.q-option.selected .q-option-text { color: var(--text-bright); font-weight: 500; }
+
+.q-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 32px; gap: 12px;
+}
+
+.btn-next {
+  background: var(--neon); color: #020a18;
+  border: none; border-radius: 10px;
+  padding: 14px 28px; font-weight: 700; font-size: 0.93rem;
+  cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+  display: flex; align-items: center; gap: 8px;
+  opacity: 0.4; pointer-events: none;
+}
+.btn-next.ready { opacity: 1; pointer-events: all; }
+.btn-next.ready:hover { opacity: 0.88; transform: translateY(-1px); }
+html.light .btn-next { color: #ffffff; }
+
+.btn-back {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-dim); border-radius: 10px;
+  padding: 14px 20px; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.btn-back:hover { border-color: var(--border-strong); color: var(--text); }
+
+/* ============================================================
+   RESULTS PANEL
+   ============================================================ */
+.results-pane {
+  padding: 48px;
+  display: none;
+}
+.results-pane.visible { display: block; }
+
+@media (max-width: 600px) { .results-pane { padding: 32px 24px; } }
+
+.result-tier-label {
+  display: inline-block;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 100px;
+  margin-bottom: 20px;
+}
+.tier-1 .result-tier-label { background: rgba(0,255,136,0.12); color: var(--green); border: 1px solid rgba(0,255,136,0.25); }
+.tier-2 .result-tier-label { background: rgba(0,170,255,0.12); color: var(--neon); border: 1px solid rgba(0,170,255,0.25); }
+.tier-3 .result-tier-label { background: rgba(255,170,0,0.12); color: var(--amber); border: 1px solid rgba(255,170,0,0.25); }
+
+.result-headline {
+  font-size: 1.6rem; font-weight: 900;
+  letter-spacing: -0.03em; color: var(--text-bright);
+  margin-bottom: 14px; line-height: 1.15;
+}
+
+.result-body {
+  font-size: 0.95rem; color: var(--text);
+  line-height: 1.72; margin-bottom: 32px;
+  max-width: 620px;
+}
+
+.result-trades {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 36px;
+}
+
+.result-trade-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px; background: rgba(255,255,255,0.03);
+}
+html.light .result-trade-row { background: rgba(0,0,0,0.03); }
+
+.result-trade-rank {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800; flex-shrink: 0;
+}
+.rank-1 { background: rgba(0,255,136,0.15); color: var(--green); }
+.rank-2 { background: rgba(0,170,255,0.15); color: var(--neon); }
+.rank-3 { background: rgba(255,170,0,0.15); color: var(--amber); }
+
+.result-trade-info { flex: 1; }
+.result-trade-name { font-size: 0.95rem; font-weight: 700; color: var(--text-bright); }
+.result-trade-why { font-size: 0.82rem; color: var(--text-dim); margin-top: 2px; }
+
+.result-trade-price {
+  font-size: 1rem; font-weight: 800;
+  color: var(--text-bright);
+}
+
+.result-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-result-primary {
+  background: var(--green); color: #020a18;
+  border: none; border-radius: 10px;
+  padding: 14px 28px; font-weight: 800; font-size: 0.93rem;
+  cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+}
+.btn-result-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+.btn-result-secondary {
+  background: none; border: 1px solid var(--border);
+  color: var(--text); border-radius: 10px;
+  padding: 14px 22px; font-weight: 600; font-size: 0.88rem;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.btn-result-secondary:hover { border-color: var(--border-strong); }
+
+.btn-retake {
+  background: none; border: none;
+  color: var(--text-dim); font-size: 0.83rem;
+  cursor: pointer; text-decoration: underline;
+  margin-top: 16px; display: block;
+  transition: color 0.2s;
+}
+.btn-retake:hover { color: var(--text); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 1;
+}
+.footer-inner {
+  max-width: 880px; margin: 0 auto; padding: 40px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-weight: 800; color: var(--text-bright); font-size: 0.95rem;
+}
+.footer-logo span { color: var(--neon); }
+.footer-note { font-size: 0.8rem; color: var(--text-dim); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a {
+  font-size: 0.82rem; color: var(--text-dim); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--neon); }
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+section { position: relative; z-index: 1; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+}
+</style>
+
+<script>
+// Apply saved theme preference BEFORE first paint to avoid flash
+(function() {
+  var saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.classList.add('light');
+    document.documentElement.id = 'html-root';
+  }
+})();
+</script>
+</head>
+
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="orb orb-1" aria-hidden="true"></div>
+<div class="orb orb-2" aria-hidden="true"></div>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header>
+  <div class="header-inner">
+    <span class="logo">Irish Trade<span>Academy</span></span>
+    <div class="header-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">🌙</button>
+      <a href="#qualifier" class="header-cta">Find My Trade →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<div class="content-wrap">
+  <section class="hero" aria-labelledby="hero-heading">
+    <span class="hero-eyebrow">Evening Taster Sessions · Nationwide ETB Venues</span>
+    <h1 id="hero-heading">
+      Ireland needs <em>13,000+</em> new tradespeople. One evening could change your direction.
+    </h1>
+    <p class="hero-sub">
+      Three 90-minute hands-on sessions. Real tools, real bench work, led by a working tradesperson. No experience needed — just show up curious.
+    </p>
+    <div class="hero-actions">
+      <a href="#qualifier" class="btn-primary">Find My Taster Session →</a>
+      <span class="hero-meta">Sessions from <span>€35</span> · Evenings only · No commitment</span>
+    </div>
+  </section>
+
+  <!-- STAT STRIP -->
+  <div class="stat-strip" role="list" aria-label="Demand statistics">
+    <div class="stat-cell" role="listitem">
+      <span class="stat-num electric">4–5k</span>
+      <span class="stat-label">Electricians needed<br>next 36 months</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <span class="stat-num plumb">4.5–5k</span>
+      <span class="stat-label">Plumbers needed<br>next 36 months</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <span class="stat-num carp">~4k</span>
+      <span class="stat-label">Carpenters needed<br>next 36 months</span>
+    </div>
+    <div class="stat-cell" role="listitem">
+      <span class="stat-num price">€35</span>
+      <span class="stat-label">Per taster session<br>90 minutes</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THREE REASONS
+       ============================================================ -->
+  <section class="reasons" aria-labelledby="reasons-heading">
+    <span class="section-label">Why this exists</span>
+    <h2 class="section-title" id="reasons-heading">Three reasons this is for you</h2>
+    <p class="section-sub">Whether you're 19 or 45, switching careers or starting out, the same three things are true right now.</p>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <span class="reason-icon">🏗️</span>
+        <h3>The demand is structural, not a trend</h3>
+        <p>Ireland must build 300,000 homes and retrofit 500,000 more by 2030. The people who can wire, plumb, and frame those buildings are already in short supply — and the gap widens every year. This is not a sector on the way up. It is a sector that never stopped needing people.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">🔬</span>
+        <h3>You can try before you commit to anything</h3>
+        <p>A 90-minute evening session with a working tradesperson costs less than a dinner out. It tells you more about whether a trade suits your hands and your temperament than six months of Googling or one open day at a college.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-icon">💶</span>
+        <h3>The earnings are real and they come fast</h3>
+        <p>A qualified electrician, plumber, or carpenter earns €40,000–€60,000+. Most apprentices earn a wage from day one. No degree debt. No three-year wait before you're employable. The trades are one of the few paths where your income grows with your hours worked, not your LinkedIn profile.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TASTER SESSION CARDS
+       ============================================================ -->
+  <section class="tasters" aria-labelledby="tasters-heading">
+    <span class="section-label">The Sessions</span>
+    <h2 class="section-title" id="tasters-heading">What actually happens in 90 minutes</h2>
+    <p class="section-sub">Each session is built around doing, not watching. You leave having made something — and knowing whether it felt right.</p>
+
+    <!-- ELECTRICIAN -->
+    <article class="trade-card electric">
+      <div class="trade-header">
+        <div class="trade-icon-name">
+          <div class="trade-emoji">⚡</div>
+          <div>
+            <div class="trade-name">Electrician Taster</div>
+            <div class="trade-led">Led by a working electrician</div>
+          </div>
+        </div>
+        <span class="trade-badge">⚡ Highest demand</span>
+      </div>
+      <p class="trade-description">
+        You arrive. There's a wiring board on the bench in front of you. In the first 20 minutes your guide walks you through how a domestic circuit actually works — not theory, a real consumer unit, real cable, real terminology. Then you wire a lighting circuit yourself. You make mistakes. You correct them. By minute 60 you're testing your own work with a multimeter. The final 30 minutes is open: ask about day rates, apprenticeship timelines, and what the EV and solar boom means for income right now. You leave having done something most adults never do — and knowing whether it felt right.
+      </p>
+      <div class="trade-details">
+        <div class="trade-detail-block">
+          <h4>You'll use</h4>
+          <ul>
+            <li>Cable strippers and wire</li>
+            <li>A working test board</li>
+            <li>A digital multimeter</li>
+            <li>Consumer unit components</li>
+          </ul>
+        </div>
+        <div class="trade-detail-block">
+          <h4>You'll leave understanding</h4>
+          <ul>
+            <li>How domestic circuits work</li>
+            <li>What an apprenticeship involves</li>
+            <li>Electrician earnings at each stage</li>
+            <li>The EV and solar opportunity</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trade-demand">
+        <div>
+          <div class="demand-stat">
+            <span class="demand-number">4,000–5,000</span>
+            <span class="demand-label">New electricians needed (SOLAS, 2024–27)</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--text-bright)">€40k–€65k+</div>
+            <div style="font-size:0.72rem;color:var(--text-dim)">Qualified salary range</div>
+          </div>
+          <a href="#qualifier" class="btn-book">Book This Taster — €35</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PLUMBER -->
+    <article class="trade-card plumb">
+      <div class="trade-header">
+        <div class="trade-icon-name">
+          <div class="trade-emoji">🔧</div>
+          <div>
+            <div class="trade-name">Plumber & Heat-Pump Taster</div>
+            <div class="trade-led">Led by a SEAI-registered heating engineer</div>
+          </div>
+        </div>
+        <span class="trade-badge">🔧 Retrofit surge</span>
+      </div>
+      <p class="trade-description">
+        The bench has copper pipe, fittings, and a small working heat-pump demonstration unit. First 20 minutes: your guide explains why 680,000 Irish homes need a heat pump installed by 2030 — and what that means for anyone who can do the work. In Q1 2026 alone, SEAI heat pump applications rose 95% year-on-year. Then you cut and join copper pipe using a press tool. You handle the components of a real heat pump system: the cylinder, the manifold, the controls. In the last 30 minutes, your guide walks through an actual retrofit quote — what it costs, what the installer earns, what the SEAI grant covers. You leave understanding a market that is only getting larger.
+      </p>
+      <div class="trade-details">
+        <div class="trade-detail-block">
+          <h4>You'll use</h4>
+          <ul>
+            <li>Pipe cutters and press tools</li>
+            <li>Heat-pump components</li>
+            <li>Copper fittings and manifold</li>
+            <li>Heating controls demo unit</li>
+          </ul>
+        </div>
+        <div class="trade-detail-block">
+          <h4>You'll leave understanding</h4>
+          <ul>
+            <li>How heating systems work</li>
+            <li>The SEAI retrofit grant landscape</li>
+            <li>What a renewables-specialist earns</li>
+            <li>Pathways from plumber to installer</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trade-demand">
+        <div>
+          <div class="demand-stat">
+            <span class="demand-number">4,500–5,000</span>
+            <span class="demand-label">New plumbers needed (SOLAS, 2024–27)</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--text-bright)">€40k–€60k+</div>
+            <div style="font-size:0.72rem;color:var(--text-dim)">Qualified salary range</div>
+          </div>
+          <a href="#qualifier" class="btn-book">Book This Taster — €35</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARPENTER -->
+    <article class="trade-card carp">
+      <div class="trade-header">
+        <div class="trade-icon-name">
+          <div class="trade-emoji">🪵</div>
+          <div>
+            <div class="trade-name">Carpentry & Joinery Taster</div>
+            <div class="trade-led">Led by a working carpenter</div>
+          </div>
+        </div>
+        <span class="trade-badge">🪵 Broadest pathways</span>
+      </div>
+      <p class="trade-description">
+        A workbench. Timber. Hand tools and a cordless drill. The first 20 minutes covers what a carpenter actually does across a working week — from cutting roof rafters on a new build at 8am to fitting a staircase balustrade at 4pm. Then you mark out and cut a simple housing joint by hand. You feel what it means when a joint fits cleanly. In the second half you use a cordless drill, fix a stud to a timber plate, and get a feel for setting out a partition wall. Your guide talks through the apprenticeship, the range of specialisms that branch off carpentry — kitchen fitting, shopfitting, heritage joinery, modular manufacturing — and what self-employment looks like at five years in. You leave with sawdust on your hands and a clear picture of the path.
+      </p>
+      <div class="trade-details">
+        <div class="trade-detail-block">
+          <h4>You'll use</h4>
+          <ul>
+            <li>Tenon saw and marking gauge</li>
+            <li>Chisel and mallet</li>
+            <li>Cordless drill and bits</li>
+            <li>Timber framing components</li>
+          </ul>
+        </div>
+        <div class="trade-detail-block">
+          <h4>You'll leave understanding</h4>
+          <ul>
+            <li>What carpentry looks like day-to-day</li>
+            <li>How the apprenticeship works</li>
+            <li>The housing boom's impact on diaries</li>
+            <li>Self-employment pathways at 5 years</li>
+          </ul>
+        </div>
+      </div>
+      <div class="trade-demand">
+        <div>
+          <div class="demand-stat">
+            <span class="demand-number">~4,000</span>
+            <span class="demand-label">New carpenters needed (SOLAS, 2024–27)</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:1.1rem;font-weight:800;color:var(--text-bright)">€35k–€50k+</div>
+            <div style="font-size:0.72rem;color:var(--text-dim)">Qualified salary range</div>
+          </div>
+          <a href="#qualifier" class="btn-book">Book This Taster — €35</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================================================
+       SOCIAL PROOF
+       ============================================================ -->
+  <section class="social-proof" aria-labelledby="proof-heading">
+    <span class="section-label">The numbers</span>
+    <h2 class="section-title" id="proof-heading">What the data says</h2>
+    <p class="section-sub">These figures come from official Irish government and industry sources — not projections, not estimates from abroad.</p>
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Ireland's construction sector needs 50,000 additional workers by 2030 to deliver 300,000 homes under the Government's Housing for All plan.</p>
+        <span class="quote-source">ManpowerGroup · 2025 Global Talent Shortage Survey</span>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">In Q1 2026 alone, heat pump applications to the SEAI increased by 95% year-on-year. There has genuinely never been a better time to make the switch.</p>
+        <span class="quote-source">Integrate Home Energy · May 2026</span>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Wages continue to rise across most trades, particularly in M&amp;E and finishing work. Skills shortages remain the defining issue, particularly outside Dublin and the main urban centres.</p>
+        <span class="quote-source">Connect Recruitment · Ireland's Construction Sector 2026</span>
+      </div>
+      <div class="quote-card">
+        <span class="quote-mark">"</span>
+        <p class="quote-text">Apprenticeship registrations for several core trades have been very low for years. Current output meets barely half the projected demand for electricians and plumbers.</p>
+        <span class="quote-source">SOLAS · Skills for Residential Construction &amp; Retrofitting Report</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="faq" aria-labelledby="faq-heading">
+    <span class="section-label">Common questions</span>
+    <h2 class="section-title" id="faq-heading">Before you book</h2>
+    <p class="section-sub">The questions we get asked most, answered plainly.</p>
+    <div class="faq-list" role="list">
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">
+          I have no experience at all. Is that actually okay?
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">
+          <div class="faq-answer-inner">Yes — and it's the point. These sessions are designed for people who have never held a pipe cutter or wired a socket. The tradesperson leading the session teaches from scratch. You will not be the only beginner in the room. If you already have some trade experience, you'll get more out of the Q&A section.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">
+          I'm in my 30s (or 40s). Is it too late to switch?
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">
+          <div class="faq-answer-inner">No. ETB apprenticeships have no upper age limit. Many apprentices starting today are in their late 30s and early 40s — often bringing stronger focus and work ethic than school-leavers. At qualified rate within 4–5 years you will be earning more than the average Irish salary, with no student debt.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">
+          What happens after the taster — am I being pushed into a longer course?
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">
+          <div class="faq-answer-inner">The taster is a standalone experience. There is no upsell pressure in the room. If you want to take a next step, your guide will point you to the right ETB apprenticeship registration or upskilling pathway. That decision is entirely yours, made at your own pace.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">
+          How is this different from watching a YouTube video about trades?
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">
+          <div class="faq-answer-inner">You use the tools. That is the difference. Watching someone solder pipe or wire a circuit tells you nothing about whether it suits your hands, your patience, or your instincts. Ninety minutes of actually doing it does. Most people know within the first 30 minutes whether they want to continue.</div>
+        </div>
+      </div>
+
+      <div class="faq-item" role="listitem">
+        <button class="faq-question" aria-expanded="false">
+          Can I bring someone with me — a partner, a teenager, a friend?
+          <span class="faq-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div class="faq-answer" aria-hidden="true">
+          <div class="faq-answer-inner">Yes. Each person needs their own ticket. Many attendees come with a partner considering the same switch, or a parent and school-leaver exploring options together. Groups of two tend to get more from the session — you can compare what you noticed.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div><!-- end content-wrap -->
+
+<!-- ============================================================
+     BENCH DIVIDER
+     ============================================================ -->
+<div class="bench-divider" aria-hidden="true">
+  <span class="bench-label">Find Your Next Skill</span>
+</div>
+
+<!-- ============================================================
+     QUALIFIER
+     ============================================================ -->
+<div class="content-wrap">
+  <section class="qualifier" id="qualifier" aria-labelledby="qualifier-heading">
+    <div class="qualifier-intro">
+      <span class="section-label">The Matcher</span>
+      <h2 class="section-title" id="qualifier-heading" style="text-align:center;max-width:100%">Find Your Next Skill</h2>
+      <p class="section-sub" style="margin:0 auto;text-align:center">Five questions. We'll recommend the three taster sessions most likely to suit you — and tell you exactly why.</p>
+    </div>
+
+    <div class="qualifier-shell" role="form" aria-label="Trade matcher quiz">
+      <div class="q-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progressBar">
+        <div class="q-progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+
+      <!-- Questions injected by JS -->
+      <div class="q-pane" id="questionPane" aria-live="polite"></div>
+
+      <!-- Results injected by JS -->
+      <div class="results-pane" id="resultsPane" aria-live="polite"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Irish Trade<span>Academy</span></span>
+    <span class="footer-note">Demand data: SOLAS, ManpowerGroup, SEAI (2024–2026). Salary data: Crewit Resourcing, Indeed Ireland (2026).</span>
+    <div class="footer-links">
+      <a href="#">ETB Apprenticeships</a>
+      <a href="#">SEAI Retrofit</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ============================================================
+// THEME TOGGLE
+// ============================================================
+var themeBtn = document.getElementById('themeToggle');
+function updateThemeIcon() {
+  var isLight = document.documentElement.classList.contains('light');
+  themeBtn.textContent = isLight ? '🌙' : '☀️';
+  themeBtn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+}
+updateThemeIcon();
+themeBtn.addEventListener('click', function() {
+  var html = document.documentElement;
+  html.classList.toggle('light');
+  localStorage.setItem('theme', html.classList.contains('light') ? 'light' : 'dark');
+  updateThemeIcon();
+});
+
+// ============================================================
+// FAQ ACCORDION
+// ============================================================
+document.querySelectorAll('.faq-question').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item').forEach(function(i) {
+      i.classList.remove('open');
+      i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      i.querySelector('.faq-answer').setAttribute('aria-hidden', 'true');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      item.querySelector('.faq-answer').setAttribute('aria-hidden', 'false');
+    }
+  });
+});
+
+// ============================================================
+// QUALIFIER — DATA
+// ============================================================
+var questions = [
+  {
+    text: "Where are you right now?",
+    options: [
+      { key: 'A', text: 'In a job I want to leave', scores: { E: 1, P: 1, C: 1 } },
+      { key: 'B', text: 'Between jobs or recently made redundant', scores: { E: 1, P: 1, C: 1 } },
+      { key: 'C', text: 'Just finished school or college', scores: { E: 2, P: 1, C: 1 } },
+      { key: 'D', text: 'Returning to work after a break', scores: { E: 1, P: 2, C: 2 } },
+      { key: 'E', text: 'Employed but want a second skill or career anchor', scores: { E: 1, P: 2, C: 2 } }
+    ]
+  },
+  {
+    text: "What matters most to you in a new direction?",
+    options: [
+      { key: 'A', text: 'Strong, stable income as fast as possible', scores: { E: 3, P: 2, C: 1 } },
+      { key: 'B', text: 'Working on-site, not at a desk', scores: { E: 1, P: 2, C: 3 } },
+      { key: 'C', text: 'Being my own boss within a few years', scores: { E: 1, P: 3, C: 2 } },
+      { key: 'D', text: 'Contributing to housing and the energy transition', scores: { E: 2, P: 3, C: 2 } },
+      { key: 'E', text: 'A skill automation cannot replace', scores: { E: 3, P: 2, C: 2 } }
+    ]
+  },
+  {
+    text: "How do you feel about detailed, precise physical work?",
+    options: [
+      { key: 'A', text: "I love it — I'm patient and I like getting things exact", scores: { E: 3, P: 2, C: 2 } },
+      { key: 'B', text: "I'm okay with it, but I prefer faster, more varied tasks", scores: { E: 1, P: 2, C: 3 } },
+      { key: 'C', text: "I haven't tried it much — that's partly why I'm here", scores: { E: 1, P: 1, C: 1 } },
+      { key: 'D', text: "I prefer the bigger picture — planning and problem-solving at scale", scores: { E: 2, P: 2, C: 1 } }
+    ]
+  },
+  {
+    text: "Which of these sounds most interesting right now?",
+    options: [
+      { key: 'A', text: 'The electrification of everything — EVs, solar, smart homes', scores: { E: 4, P: 1, C: 0 } },
+      { key: 'B', text: "The retrofit and heat-pump boom — Ireland's heating is being rebuilt", scores: { E: 1, P: 4, C: 0 } },
+      { key: 'C', text: 'Building the fabric of homes — structure, timber, joinery', scores: { E: 0, P: 1, C: 4 } },
+      { key: 'D', text: "I genuinely don't know — I need to try things to find out", scores: { E: 1, P: 1, C: 1 } }
+    ]
+  },
+  {
+    text: "What's your biggest concern about making a move?",
+    options: [
+      { key: 'A', text: 'Starting wages — I have bills to pay now', scores: { E: 2, P: 1, C: 1 } },
+      { key: 'B', text: 'My age or background — I worry I'm not the typical candidate', scores: { E: 1, P: 1, C: 1 } },
+      { key: 'C', text: "The time commitment — I can't do a 4-year apprenticeship right now", scores: { E: 1, P: 2, C: 1 } },
+      { key: 'D', text: "I don't know if I'll be any good at it", scores: { E: 1, P: 1, C: 1 } },
+      { key: 'E', text: "I'm not sure which trade to start with", scores: { E: 1, P: 1, C: 1 } }
+    ]
+  }
+];
+
+var tradeInfo = {
+  E: {
+    name: 'Electrician Taster',
+    emoji: '⚡',
+    why: {
+      A: 'Electricians have the highest wage ceiling — €65k+ once certified.',
+      B: 'Electricians are in every sector: housing, solar, EV, data centres.',
+      C: 'Electrical apprenticeships are the most in-demand entry point right now.',
+      D: 'A flexible skillset that works alongside family and existing commitments.',
+      E: 'Every home and business being built or retrofitted needs an electrician.'
+    },
+    price: '€35',
+    concern: {
+      A: 'Electrical apprentices earn a wage from day one — income doesn\'t stop.',
+      B: 'No age limit on ETB apprenticeships. Many starters are in their late 30s and 40s.',
+      C: 'The taster is 90 minutes. The next step is entirely your call.',
+      D: 'That\'s exactly what the taster is for — you\'ll know in 30 minutes.',
+      E: 'The qualifier pointed here for a reason. Start with the taster and see.'
+    }
+  },
+  P: {
+    name: 'Plumber & Heat-Pump Taster',
+    emoji: '🔧',
+    why: {
+      A: 'Plumbing has the highest total demand of any trade — 4,500–5,000 needed.',
+      B: 'Plumbers have the highest self-employment rate of the three trades.',
+      C: 'The retrofit surge starts now. Plumbers specialising in heat pumps are booked solid.',
+      D: 'Re-entry pathways through SEAI short courses are shorter than an apprenticeship.',
+      E: 'A plumber who can install heat pumps is one of the most future-proof workers in Ireland.'
+    },
+    price: '€35',
+    concern: {
+      A: 'Heating engineers with SEAI certification command premium rates from day one.',
+      B: 'Plumbing is one of the most accessible trades for career-changers at any age.',
+      C: 'SEAI heat-pump conversion courses add certification to existing skills quickly.',
+      D: 'Joining a copper pipe is satisfying immediately. Most people are surprised.',
+      E: 'The retrofit data pointed here. The session will confirm it either way.'
+    }
+  },
+  C: {
+    name: 'Carpentry & Joinery Taster',
+    emoji: '🪵',
+    why: {
+      A: 'Carpentry offers the widest range of follow-on specialisms — and steady on-site variety.',
+      B: 'No trade has more variety in a working week — or more opportunities to go self-employed.',
+      C: 'Carpentry underpins every new-build home in Ireland. Demand is structural and nationwide.',
+      D: 'Carpentry pathways include modular manufacturing, heritage joinery, and shopfitting.',
+      E: 'Every house built in Ireland needs a carpenter — the housing target runs to 2030 and beyond.'
+    },
+    price: '€35',
+    concern: {
+      A: 'Carpenters earn from day one of apprenticeship, and self-employed rates climb steeply.',
+      B: 'Carpentry is one of the most welcoming trades for returners — the skills are intuitive.',
+      C: 'The taster is 90 minutes. It answers your question without a commitment.',
+      D: 'The bench work is the test. Most people feel the fit — or don\'t — within the first joint.',
+      E: 'Three trades pointed equally in your answers. The taster is the tiebreaker.'
+    }
+  }
+};
+
+// ============================================================
+// QUALIFIER — STATE
+// ============================================================
+var state = {
+  current: 0,
+  answers: [],
+  scores: { E: 0, P: 0, C: 0 }
+};
+
+var questionPane = document.getElementById('questionPane');
+var resultsPane = document.getElementById('resultsPane');
+var progressFill = document.getElementById('progressFill');
+var progressBar = document.getElementById('progressBar');
+
+// ============================================================
+// QUALIFIER — RENDER QUESTION
+// ============================================================
+function renderQuestion(idx) {
+  var q = questions[idx];
+  var prev = state.answers[idx];
+
+  var optionsHtml = q.options.map(function(opt, i) {
+    var sel = prev === i ? ' selected' : '';
+    return '<div class="q-option' + sel + '" role="radio" aria-checked="' + (prev === i ? 'true' : 'false') + '" tabindex="0" data-qidx="' + idx + '" data-aidx="' + i + '">' +
+      '<span class="q-option-key">' + opt.key + '</span>' +
+      '<span class="q-option-text">' + opt.text + '</span>' +
+    '</div>';
+  }).join('');
+
+  var backBtn = idx > 0 ? '<button class="btn-back" id="backBtn">← Back</button>' : '<span></span>';
+
+  questionPane.innerHTML =
+    '<span class="q-counter">Question ' + (idx + 1) + ' of ' + questions.length + '</span>' +
+    '<p class="q-text">' + q.text + '</p>' +
+    '<div class="q-options" role="radiogroup" aria-label="' + q.text + '">' + optionsHtml + '</div>' +
+    '<div class="q-nav">' +
+      backBtn +
+      '<button class="btn-next' + (prev !== undefined ? ' ready' : '') + '" id="nextBtn">' +
+        (idx < questions.length - 1 ? 'Next Question →' : 'See My Matches →') +
+      '</button>' +
+    '</div>';
+
+  // Progress
+  var pct = (idx / questions.length) * 100;
+  progressFill.style.width = pct + '%';
+  progressBar.setAttribute('aria-valuenow', idx);
+
+  // Bind option clicks
+  questionPane.querySelectorAll('.q-option').forEach(function(opt) {
+    opt.addEventListener('click', function() { selectOption(idx, parseInt(opt.dataset.aidx)); });
+    opt.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectOption(idx, parseInt(opt.dataset.aidx)); }
+    });
+  });
+
+  // Next button
+  document.getElementById('nextBtn').addEventListener('click', function() {
+    if (state.answers[idx] === undefined) return;
+    if (idx < questions.length - 1) {
+      state.current++;
+      renderQuestion(state.current);
+    } else {
+      showResults();
+    }
+  });
+
+  // Back button
+  var backBtnEl = document.getElementById('backBtn');
+  if (backBtnEl) {
+    backBtnEl.addEventListener('click', function() {
+      state.current--;
+      renderQuestion(state.current);
+    });
+  }
+}
+
+function selectOption(qIdx, aIdx) {
+  var prev = state.answers[qIdx];
+  // Remove previous score contribution
+  if (prev !== undefined) {
+    var prevScores = questions[qIdx].options[prev].scores;
+    Object.keys(prevScores).forEach(function(k) { state.scores[k] -= prevScores[k]; });
+  }
+  // Add new score
+  var newScores = questions[qIdx].options[aIdx].scores;
+  Object.keys(newScores).forEach(function(k) { state.scores[k] += newScores[k]; });
+  state.answers[qIdx] = aIdx;
+
+  // Re-render options
+  var options = questionPane.querySelectorAll('.q-option');
+  options.forEach(function(opt, i) {
+    opt.classList.toggle('selected', i === aIdx);
+    opt.setAttribute('aria-checked', i === aIdx ? 'true' : 'false');
+  });
+  // Enable next
+  var nb = document.getElementById('nextBtn');
+  if (nb) nb.classList.add('ready');
+}
+
+// ============================================================
+// QUALIFIER — RESULTS
+// ============================================================
+function showResults() {
+  questionPane.style.display = 'none';
+  progressFill.style.width = '100%';
+  progressBar.setAttribute('aria-valuenow', 5);
+  resultsPane.classList.add('visible');
+
+  var E = state.scores.E, P = state.scores.P, C = state.scores.C;
+  var sorted = [
+    { id: 'E', score: E },
+    { id: 'P', score: P },
+    { id: 'C', score: C }
+  ].sort(function(a, b) { return b.score - a.score; });
+
+  var top = sorted[0], mid = sorted[1], low = sorted[2];
+  var gap = top.score - mid.score;
+  var lastQ = state.answers[4]; // concern question
+  var lastQKey = questions[4].options[lastQ] ? questions[4].options[lastQ].key : 'E';
+
+  var tierClass, tierLabel, headline, body, bundleOffer;
+
+  if (gap >= 3) {
+    // TIER 1 — strong signal
+    tierClass = 'tier-1';
+    tierLabel = '✦ Strong match found';
+    headline = 'Your strongest match: ' + tradeInfo[top.id].emoji + ' ' + tradeInfo[top.id].name;
+    body = tradeInfo[top.id].why['A'] + ' ' + tradeInfo[top.id].concern[lastQKey] + ' Ireland needs ' + (top.id === 'E' ? '4,000–5,000' : top.id === 'P' ? '4,500–5,000' : '~4,000') + ' new qualified ' + (top.id === 'E' ? 'electricians' : top.id === 'P' ? 'plumbers' : 'carpenters') + ' in the next 36 months. Your taster puts you in the room with someone already doing it.';
+    bundleOffer = false;
+  } else if (gap >= 1) {
+    // TIER 2 — two trades close
+    tierClass = 'tier-2';
+    tierLabel = '◈ Two trades closely matched';
+    headline = 'You\'re between ' + tradeInfo[top.id].emoji + ' ' + tradeInfo[top.id].name.split(' ')[0] + ' and ' + tradeInfo[mid.id].emoji + ' ' + tradeInfo[mid.id].name.split(' ')[0];
+    body = 'Your answers don\'t point hard at one trade — which usually means the decision comes down to how the work feels in your hands. That\'s exactly what the tasters are for. We\'d suggest starting with ' + tradeInfo[top.id].name + ' based on your answers, but booking both sessions close together. People who do two tasters in a fortnight make sharper decisions.';
+    bundleOffer = true;
+  } else {
+    // TIER 3 — exploratory
+    tierClass = 'tier-3';
+    tierLabel = '◎ Explorer profile';
+    headline = 'You\'re in the right place — and you\'re not ready to decide yet';
+    body = 'Your answers are spread evenly across all three trades, which usually means you haven\'t had enough hands-on exposure to know what suits you. That\'s the most honest starting point, and it\'s exactly what the Trades Bundle is built for. Three evenings, three different benches. By the end of the third session, most people know.';
+    bundleOffer = true;
+  }
+
+  var tradesHtml = sorted.map(function(t, i) {
+    var rank = i + 1;
+    var rankClass = 'rank-' + rank;
+    var rankLabel = rank === 1 ? '1st' : rank === 2 ? '2nd' : '3rd';
+    return '<div class="result-trade-row">' +
+      '<div class="result-trade-rank ' + rankClass + '">' + rankLabel + '</div>' +
+      '<div class="result-trade-info">' +
+        '<div class="result-trade-name">' + tradeInfo[t.id].emoji + ' ' + tradeInfo[t.id].name + '</div>' +
+        '<div class="result-trade-why">' + tradeInfo[t.id].why[rank === 1 ? 'A' : rank === 2 ? 'B' : 'C'] + '</div>' +
+      '</div>' +
+      '<div class="result-trade-price">' + tradeInfo[t.id].price + '</div>' +
+    '</div>';
+  }).join('');
+
+  var ctasHtml;
+  if (!bundleOffer) {
+    ctasHtml = '<button class="btn-result-primary" onclick="alert(\'Booking flow coming soon — contact your local ETB to register.\')">Book ' + tradeInfo[top.id].name + ' — €35</button>' +
+      '<button class="btn-result-secondary" onclick="alert(\'Bundle: all 3 sessions for €90. Contact your local ETB.\')">Book All Three — €90</button>';
+  } else if (tierClass === 'tier-2') {
+    ctasHtml = '<button class="btn-result-primary" onclick="alert(\'Booking flow coming soon — contact your local ETB to register.\')">Book Both Sessions — €60</button>' +
+      '<button class="btn-result-secondary" onclick="alert(\'Single session — contact your local ETB.\')">Start with one — €35</button>';
+  } else {
+    ctasHtml = '<button class="btn-result-primary" onclick="alert(\'Bundle: all 3 sessions for €90. Contact your local ETB.\')">Book the Bundle — €90 (save €15)</button>' +
+      '<button class="btn-result-secondary" onclick="alert(\'Single session — contact your local ETB.\')">Start with one — €35</button>';
+  }
+
+  resultsPane.className = 'results-pane visible ' + tierClass;
+  resultsPane.innerHTML =
+    '<span class="result-tier-label">' + tierLabel + '</span>' +
+    '<h3 class="result-headline">' + headline + '</h3>' +
+    '<p class="result-body">' + body + '</p>' +
+    '<div class="result-trades">' + tradesHtml + '</div>' +
+    '<div class="result-ctas">' + ctasHtml + '</div>' +
+    '<button class="btn-retake" id="retakeBtn">↩ Retake the quiz</button>';
+
+  document.getElementById('retakeBtn').addEventListener('click', resetQuiz);
+}
+
+function resetQuiz() {
+  state.current = 0;
+  state.answers = [];
+  state.scores = { E: 0, P: 0, C: 0 };
+  resultsPane.classList.remove('visible');
+  resultsPane.className = 'results-pane';
+  resultsPane.innerHTML = '';
+  questionPane.style.display = '';
+  progressFill.style.width = '0%';
+  progressBar.setAttribute('aria-valuenow', 0);
+  renderQuestion(0);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderQuestion(0);
+</script>
+
+</body>
+</html>
